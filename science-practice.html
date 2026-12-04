@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f5132">
+<title>General Science Practice Sets | HSSC Mock Test Wala</title>
+<style>
+:root{--paper:#f3ece2;--page:#fff;--ink:#1f2328;--muted:#5a626a;--navy:#0f5132;--navy-soft:#e9f5ef;--accent:#9a3412;--ok:#146c43;--ok-bg:#e8f5ee;--line:#d8d0c4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Noto Serif Devanagari","Mangal",Arial,sans-serif;line-height:1.6}
+.hero{background:#fff;border-bottom:4px double #222;padding:22px 15px;text-align:center}
+.brand{font:bold 11px Arial,sans-serif;letter-spacing:1.5px;color:var(--accent)}
+h1{font-size:27px;margin:6px 0;color:#111}
+.subtitle{color:var(--navy);font-weight:bold;margin:0}
+.meta{font:12px Arial,sans-serif;color:var(--muted);margin:5px 0 0}
+main{max-width:960px;margin:18px auto 45px;padding:0 14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.back,.lang-btn{border:1px solid #b8c2cc;background:#fff;color:var(--navy);padding:9px 14px;border-radius:7px;text-decoration:none;font:bold 13px Arial,sans-serif;cursor:pointer}
+.lang-switch{display:flex;gap:5px;background:#e6e1d8;padding:4px;border-radius:9px}
+.lang-btn{border:0;background:transparent}
+.lang-btn.active{background:var(--navy);color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:11px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px rgba(30,25,20,.045)}
+.search-input{width:100%;padding:11px 14px;border:1px solid #cbd2d9;border-radius:8px;font:14px Arial,"Noto Sans Devanagari",sans-serif;outline:none}
+.search-input:focus{border-color:var(--navy)}
+.sets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:14px;margin-top:14px}
+.set-card{border:1px solid var(--line);border-radius:10px;padding:16px;background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.set-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(15,81,50,.1);border-color:var(--navy)}
+.set-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.set-badge{font:bold 11px Arial,sans-serif;padding:4px 9px;border-radius:20px;background:var(--navy-soft);color:var(--navy)}
+.set-badge.soon{background:#f1f3f5;color:#6c757d}
+.set-title{font-size:17px;margin:6px 0 4px;color:#111}
+.set-desc{font-size:13px;color:var(--muted);margin:0}
+.set-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font:11.5px Arial,"Noto Sans Devanagari",sans-serif;background:#f8f9fa;border:1px solid #e2e6ea;padding:3px 8px;border-radius:6px;color:#343a40}
+.progress-pill{font:bold 12px Arial,"Noto Sans Devanagari",sans-serif;color:var(--ok);background:var(--ok-bg);padding:4px 9px;border-radius:6px;display:inline-block;margin-top:6px}
+.open-btn{display:block;text-align:center;text-decoration:none;background:var(--navy);color:#fff;padding:10px 14px;border-radius:8px;font:bold 13.5px Arial,"Noto Sans Devanagari",sans-serif}
+.open-btn:hover{background:#0b3d26}
+.open-btn.disabled{background:#adb5bd;pointer-events:none}
+.empty{text-align:center;padding:24px;color:var(--muted)}
+@media(max-width:560px){h1{font-size:22px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="brand">HSSC MOCK TEST WALA • GENERAL SCIENCE</div>
+ <h1 id="pageTitle">GENERAL SCIENCE</h1>
+ <p class="subtitle" id="pageSubtitle">सामान्य विज्ञान सेटवार अभ्यास (Extra Facts + PDF)</p>
+ <p class="meta" id="pageMeta">Physics • Chemistry • Biology • Bilingual (हिन्दी / English) • Detailed Analysis</p>
+</header>
+
+<main>
+ <div class="top">
+  <a class="back" href="index.html" id="backLink">← होमपेज पर वापस जाएँ</a>
+  <div class="lang-switch" role="group" aria-label="Language">
+   <button class="lang-btn active" id="hiBtn" type="button">हिन्दी</button>
+   <button class="lang-btn" id="enBtn" type="button">English</button>
+  </div>
+ </div>
+
+ <section class="panel">
+  <input type="search" id="searchInput" class="search-input" placeholder="विज्ञान सेट खोजें (जैसे: Set 1, Physics, Biology)..." oninput="renderSets()">
+  <div id="setsGrid" class="sets-grid"></div>
+ </section>
+</main>
+
+<script>
+/* Naya Science Set jodne ke liye bas niche SCIENCE_SETS list mein ek object aur add kar dein */
+const SCIENCE_SETS = [
+  {
+    id: "science-set-1",
+    available: true,
+    questionsCount: 50,
+    factsCount: 250,
+    title: {
+      hi: "सामान्य विज्ञान - सेट 1",
+      en: "General Science - Set 1"
+    },
+    desc: {
+      hi: "भौतिकी, रसायन एवं जीव विज्ञान के 50 महत्वपूर्ण प्रश्न और प्रत्येक प्रश्न के साथ 5 अतिरिक्त तथ्य (Extra Facts) व परीक्षा टिप।",
+      en: "50 important Physics, Chemistry & Biology MCQs with 5 Extra Facts and Quick Exam Note for each question."
+    },
+    tags: {
+      hi: ["50 प्रश्न", "250 Extra Facts", "हिन्दी / English", "PDF डाउनलोड"],
+      en: ["50 Questions", "250 Extra Facts", "Bilingual", "PDF Download"]
+    }
+  }
+  /*
+  // Aage Set 2 add karne ke liye isko uncomment karein aur science-set-2.json upload karein:
+  ,{
+    id: "science-set-2",
+    available: true,
+    questionsCount: 50,
+    factsCount: 250,
+    title: { hi: "सामान्य विज्ञान - सेट 2", en: "General Science - Set 2" },
+    desc: { hi: "50 महत्वपूर्ण विज्ञान प्रश्न और 250 अतिरिक्त तथ्य।", en: "50 important Science MCQs with 250 Extra Facts." },
+    tags: { hi: ["50 प्रश्न", "250 Extra Facts", "हिन्दी / English", "PDF डाउनलोड"], en: ["50 Questions", "250 Extra Facts", "Bilingual", "PDF Download"] }
+  }
+  */
+];
+
+let language = "hi";
+
+function getProgress(setId, total) {
+  try {
+    const raw = localStorage.getItem(`hssc_science_${setId}_progress_v1`);
+    if (!raw) return null;
+    const saved = JSON.parse(raw);
+    const done = saved && saved.answers ? Object.keys(saved.answers).length : 0;
+    if (!done) return null;
+    return { done, total, finished: !!saved.finished };
+  } catch (e) {
+    return null;
+  }
+}
+
+function setLanguage(lang) {
+  language = lang;
+  document.documentElement.lang = lang;
+  document.getElementById("hiBtn").classList.toggle("active", lang === "hi");
+  document.getElementById("enBtn").classList.toggle("active", lang === "en");
+  document.getElementById("backLink").textContent = lang === "hi" ? "← होमपेज पर वापस जाएँ" : "← Back to Home";
+  document.getElementById("pageSubtitle").textContent = lang === "hi"
+    ? "सामान्य विज्ञान सेटवार अभ्यास (Extra Facts + PDF)"
+    : "General Science Set-Wise Practice (Extra Facts + PDF)";
+  document.getElementById("searchInput").placeholder = lang === "hi"
+    ? "विज्ञान सेट खोजें (जैसे: Set 1, भौतिकी, जीव विज्ञान)..."
+    : "Search science sets (e.g., Set 1, Physics, Biology)...";
+  renderSets();
+}
+
+function renderSets() {
+  const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+  const grid = document.getElementById("setsGrid");
+  const filtered = SCIENCE_SETS.filter(s => {
+    const blob = `${s.id} ${s.title.hi} ${s.title.en} ${s.desc.hi} ${s.desc.en}`.toLowerCase();
+    return !q || blob.includes(q);
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty">${language === "hi" ? "कोई विज्ञान सेट नहीं मिला।" : "No science set found."}</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((s, idx) => {
+    const prog = getProgress(s.id, s.questionsCount);
+    const progHtml = prog
+      ? `<div class="progress-pill">${language === "hi"
+          ? (prog.finished ? `✅ पूर्ण (${prog.done}/${prog.total})` : `📌 प्रगति: ${prog.done}/${prog.total}`)
+          : (prog.finished ? `✅ Completed (${prog.done}/${prog.total})` : `📌 Progress: ${prog.done}/${prog.total}`)}</div>`
+      : "";
+    const tagsHtml = (s.tags[language] || []).map(t => `<span class="tag">${t}</span>`).join("");
+    return `
+      <article class="set-card">
+        <div>
+          <div class="set-top">
+            <span class="set-badge ${s.available ? "" : "soon"}">${s.available
+              ? (language === "hi" ? `🔬 सेट ${idx + 1} • उपलब्ध` : `🔬 Set ${idx + 1} • Live`)
+              : (language === "hi" ? "जल्द आ रहा है" : "Coming Soon")}</span>
+          </div>
+          <h2 class="set-title">${s.title[language]}</h2>
+          <p class="set-desc">${s.desc[language]}</p>
+          <div class="set-tags">${tagsHtml}</div>
+          ${progHtml}
+        </div>
+        <a class="open-btn ${s.available ? "" : "disabled"}" href="science-topic.html?topic=${encodeURIComponent(s.id)}">
+          ${s.available
+            ? (language === "hi" ? "अभ्यास शुरू करें →" : "Start Practice →")
+            : (language === "hi" ? "जल्द उपलब्ध होगा" : "Coming Soon")}
+        </a>
+      </article>
+    `;
+  }).join("");
+}
+
+document.getElementById("hiBtn").addEventListener("click", () => setLanguage("hi"));
+document.getElementById("enBtn").addEventListener("click", () => setLanguage("en"));
+renderSets();
+</script>
+</body>
+</html>
